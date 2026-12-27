@@ -8,7 +8,7 @@
 
 Type `@@`, press Space, and your email address appears. In any app, like text replacement on iOS, iPadOS, or MacOS.
 
-[![Latest release](https://img.shields.io/github/v/release/lotmik/nimbus?label=release&color=3584e4)](https://github.com/lotmik/nimbus/releases/latest)
+[![Latest release: 1.1.1](https://img.shields.io/badge/release-v1.1.1-3584e4)](https://github.com/lotmik/nimbus/releases/latest)
 [![Build](https://github.com/lotmik/nimbus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lotmik/nimbus/actions/workflows/ci.yml)
 ![Platforms: Windows, Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-3584e4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3584e4)](LICENSE)
