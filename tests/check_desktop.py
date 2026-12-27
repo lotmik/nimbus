@@ -62,8 +62,17 @@ CASES = [
 PAGE = """<!doctype html><meta charset=utf-8><title>Nimbus test</title>
 <textarea autofocus style="width:95vw;height:90vh;font-size:18px"></textarea><script>
 const area = document.querySelector('textarea');
-let count = 0;
-const send = () => fetch('/' + ++count, {method: 'POST', body: area.value});
+let changed = false, sending = false;
+const send = async () => {  // One request at a time, always with the newest text.
+  changed = true;
+  if (sending) return;
+  sending = true;
+  while (changed) {
+    changed = false;
+    await fetch('/', {method: 'POST', body: area.value});
+  }
+  sending = false;
+};
 area.addEventListener('input', send);
 area.addEventListener('keydown', event => {
   const mark = {Enter: '⏎', Tab: '⇥'}[event.key];
@@ -78,7 +87,6 @@ setInterval(() => area.focus(), 200);
 
 class Page(http.server.BaseHTTPRequestHandler):
     text: str | None = None
-    latest = 0
 
     def do_GET(self) -> None:
         self.send_response(200)
@@ -89,10 +97,7 @@ class Page(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         size = int(self.headers["Content-Length"])
-        text = self.rfile.read(size).decode()
-        number = int(self.path[1:])
-        if number > Page.latest:  # Requests can overtake each other.
-            Page.latest, Page.text = number, text
+        Page.text = self.rfile.read(size).decode()
         self.send_response(204)
         self.end_headers()
 
