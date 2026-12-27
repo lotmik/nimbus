@@ -12,13 +12,11 @@ SERVICE_NAME = f"{APP_ID}.service"
 def config_home() -> Path:
     if sys.platform == "win32":
         return Path(os.environ["APPDATA"])
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support"
     return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 
 
 def config_dir() -> Path:
-    name = "Nimbus" if sys.platform in ("win32", "darwin") else "nimbus"
+    name = "Nimbus" if sys.platform == "win32" else "nimbus"
     return config_home() / name
 
 

@@ -7,7 +7,7 @@ from nimbus import __version__
 
 
 def main() -> int:
-    if sys.platform in ("win32", "darwin"):
+    if sys.platform == "win32":
         from nimbus.desktop.app import run_app as run_desktop_app
 
         return run_desktop_app()

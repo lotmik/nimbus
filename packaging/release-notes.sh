@@ -25,7 +25,6 @@ EOF
 for file in "$@"; do
     case ${file##*/} in
         Nimbus-Setup.exe) system="Windows 10 and 11" ;;
-        Nimbus.dmg) system="macOS 14 and newer (beta)" ;;
         *.deb) system="Ubuntu 24.04+, Linux Mint 22+, Debian 13+" ;;
         *.rpm) system="Fedora, openSUSE Tumbleweed" ;;
         *.pkg.tar.zst) system="Arch, Manjaro, EndeavourOS" ;;
@@ -33,10 +32,6 @@ for file in "$@"; do
     esac
     printf '| %s | `%s` |\n' "$system" "${file##*/}"
 done
-case " $* " in
-    *Nimbus.dmg*) ;;
-    *) echo "| macOS 14 and newer (beta) | follows shortly |" ;;
-esac
 cat <<EOF
 
 See the [installation guide](https://github.com/lotmik/nimbus#download). \`SHA256SUMS\` contains the checksums.

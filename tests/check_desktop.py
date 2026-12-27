@@ -1,4 +1,4 @@
-"""Types into real apps on Windows or macOS while Nimbus runs, and checks the text.
+"""Types into real apps on Windows while Nimbus runs, and checks the text.
 
 Meant for a throwaway machine such as a CI runner: it replaces the Nimbus rules
 and takes over the keyboard.
@@ -29,7 +29,6 @@ from nimbus.features.rules.store import RuleStore  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LAUNCHER = ROOT / "packaging" / "desktop" / "launch.py"
-WINDOWS = sys.platform == "win32"
 MAIL = "jane.doe@example.com"
 LONG = " ".join(f"word{number}" for number in range(400))
 MIXED = "Grüße 😀 → 日本 €"
@@ -107,7 +106,7 @@ class Page(http.server.BaseHTTPRequestHandler):
 
 class Server(http.server.ThreadingHTTPServer):
     def server_bind(self) -> None:
-        # The usual lookup of the host name makes macOS ask for a permission.
+        # Without the usual lookup of the host name, which can take seconds.
         socketserver.TCPServer.server_bind(self)
         self.server_name, self.server_port = self.server_address[:2]
 
@@ -188,75 +187,11 @@ class WindowsKeys:
         ]  # type: ignore[return-value]
 
 
-class MacKeys:
-    CODES = {
-        **dict(zip("asdfhgzxcv", range(10))),
-        **dict(zip("bqwert", (11, 12, 13, 14, 15, 17))),
-        **dict(zip("oilkjnmy", (31, 34, 37, 40, 38, 45, 46, 16))),
-        **{".": 47, "\n": 36, "\t": 48, " ": 49, "<": 51, ",": 43, "-": 27, "u": 32, "p": 35},
-    }
-    SHIFTED = {"@": 19, "(": 25, ")": 29, "!": 18, "?": 44}
-    SHIFT, OPTION, COMMAND, CAPS = 1 << 17, 1 << 19, 1 << 20, 1 << 16
-
-    def __init__(self) -> None:
-        from nimbus.desktop import macos
-
-        self.api = macos
-        self.post = macos._declare(
-            macos.services, "CGEventPost", None, ctypes.c_uint32, ctypes.c_void_p
-        )
-        self.flags = 0
-
-    def tap(self, key: int, flags: int = 0) -> None:
-        for down in (True, False):
-            event = self.api._event_create(None, key, down)
-            self.api._event_set_flags(event, flags | self.flags)
-            self.post(0, event)
-            self.api._release(event)
-
-    def type(self, text: str) -> None:
-        for character in text:
-            if character in self.SHIFTED:
-                self.tap(self.SHIFTED[character], self.SHIFT)
-            else:
-                self.tap(self.CODES[character])
-            time.sleep(0.015)
-
-    def clear(self) -> None:
-        self.tap(0, self.COMMAND)
-        self.tap(51)
-
-    def click(self) -> None:
-        create = self.api._declare(
-            self.api.services, "CGEventCreateMouseEvent", ctypes.c_void_p,
-            ctypes.c_void_p, ctypes.c_uint32, ctypes.c_double, ctypes.c_double,
-            ctypes.c_uint32,
-        )  # fmt: skip
-        for kind in (1, 2):
-            event = create(None, kind, 500.0, 400.0, 0)
-            self.post(0, event)
-            self.api._release(event)
-
-    def caps_lock(self) -> None:
-        self.flags ^= self.CAPS
-
-    def extra_cases(self) -> list[tuple[str, str]]:
-        def accent() -> None:
-            self.tap(14, self.OPTION)  # Option+E is the dead key ´.
-            self.type("e ")
-
-        return [("dead key", accent, "accent works ")]  # type: ignore[return-value]
-
-
 def browser() -> str:
-    paths = (
-        [
-            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        ]
-        if WINDOWS
-        else ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
-    )
+    paths = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ]
     return next(path for path in paths if Path(path).exists())
 
 
@@ -307,7 +242,7 @@ def main() -> int:
         [*command, "--background"], stdout=log, stderr=log, env=environment
     )
     atexit.register(nimbus.kill)
-    keys = WindowsKeys() if WINDOWS else MacKeys()
+    keys = WindowsKeys()
     server = Server(("127.0.0.1", 0), Page)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = 0
@@ -317,17 +252,14 @@ def main() -> int:
             return
         shots.mkdir(parents=True, exist_ok=True)
         path = shots / f"{name}.png"
-        if WINDOWS:
-            script = (
-                "Add-Type -AssemblyName System.Windows.Forms,System.Drawing;"
-                "$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;"
-                "$i=New-Object Drawing.Bitmap $b.Width,$b.Height;"
-                "[Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size);"
-                f"$i.Save('{path.resolve()}')"
-            )
-            subprocess.run(["powershell", "-Command", script], check=False)
-        else:
-            subprocess.run(["screencapture", "-x", str(path)], check=False)
+        script = (
+            "Add-Type -AssemblyName System.Windows.Forms,System.Drawing;"
+            "$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;"
+            "$i=New-Object Drawing.Bitmap $b.Width,$b.Height;"
+            "[Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size);"
+            f"$i.Save('{path.resolve()}')"
+        )
+        subprocess.run(["powershell", "-Command", script], check=False)
 
     def check(name: str, action, expected: str, read) -> None:  # type: ignore[no-untyped-def]
         nonlocal failures
@@ -357,7 +289,6 @@ def main() -> int:
             f"--app=http://127.0.0.1:{server.server_port}",
             f"--user-data-dir={profile}",
             "--no-first-run",
-            "--use-mock-keychain",
             "--disable-gpu",
             "--no-default-browser-check",
             "--window-position=0,0",
@@ -372,8 +303,7 @@ def main() -> int:
         time.sleep(0.2)
     print("page loaded" if Page.text is not None else "page did not load")
     time.sleep(5)
-    if WINDOWS:
-        keys.api.user32.SetCursorPos(400, 300)
+    keys.api.user32.SetCursorPos(400, 300)
     keys.click()
     time.sleep(1)
     screenshot("browser")
@@ -404,38 +334,20 @@ def main() -> int:
     chrome.terminate()
     time.sleep(2)
 
-    print("Notepad" if WINDOWS else "TextEdit")
-    document = Path(tempfile.mkdtemp()) / "nimbus.txt"
-    document.touch()
-    read = read_editor
-    if WINDOWS:
-        subprocess.Popen(["notepad.exe"])
-    else:
-        subprocess.run(["open", "-a", "TextEdit", document], check=False, timeout=60)
-
-        def read() -> str:
-            time.sleep(0.5)
-            keys.tap(1, keys.COMMAND)  # Command+S
-            time.sleep(0.5)
-            return document.read_text(encoding="utf-8")
-
+    print("Notepad")
+    subprocess.Popen(["notepad.exe"])
     time.sleep(5)
-    if WINDOWS:
-        keys.layout("00000409")
+    keys.layout("00000409")
     for name, text, expected in CASES:
         expected = expected.replace("⏎", "\n").replace("⇥", "\t")
-        check(name, typing(text), expected, read)
+        check(name, typing(text), expected, read_editor)
     screenshot("editor")
     keys.clear()
 
     # A second start only opens the window of the running app.
-    if WINDOWS or app == "source":
-        code = subprocess.run(
-            command, timeout=30, check=False, env=environment
-        ).returncode
-    else:
-        bundle = app.split("/Contents/")[0]
-        code = subprocess.run(["open", bundle], timeout=30, check=False).returncode
+    code = subprocess.run(
+        command, timeout=30, check=False, env=environment
+    ).returncode
     time.sleep(3)
     screenshot("nimbus")
     alive = nimbus.poll() is None

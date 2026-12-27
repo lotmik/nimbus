@@ -1,10 +1,8 @@
-"""Renders the app icon for Windows and macOS into build/icons."""
+"""Renders the app icon for Windows into build/icons."""
 from __future__ import annotations
 
 import re
 import struct
-import subprocess
-import sys
 from pathlib import Path
 
 from PySide6.QtCore import QBuffer, QByteArray, QRectF
@@ -14,17 +12,13 @@ from PySide6.QtSvg import QSvgRenderer
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data" / "io.github.lotmik.Nimbus.svg"
 TARGET = ROOT / "build" / "icons"
-CLOUD = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 -11 132 132">
-<path d="M37 98a27 27 0 0 1-2-54 38 38 0 0 1 73-5 29.500 29.500 0 0 1 0 59z"/></svg>"""
 
 
-def render(svg: bytes, size: int, margin: float = 0) -> QImage:
+def render(svg: bytes, size: int) -> QImage:
     image = QImage(size, size, QImage.Format.Format_ARGB32)
     image.fill(0)
     painter = QPainter(image)
-    inset = size * margin
-    area = QRectF(inset, inset, size - 2 * inset, size - 2 * inset)
-    QSvgRenderer(QByteArray(svg)).render(painter, area)
+    QSvgRenderer(QByteArray(svg)).render(painter, QRectF(0, 0, size, size))
     painter.end()
     return image
 
@@ -56,15 +50,7 @@ def main() -> None:
     # The key fills most of the drawing, so the edges can go on small icons.
     tight = re.sub(rb'viewBox="0 0 128 128"', b'viewBox="8 6 112 118"', svg)
     render(tight, 256).save(str(TARGET / "nimbus.png"))
-    render(CLOUD.encode(), 44).save(str(TARGET / "menubar.png"))
     write_ico(tight, TARGET / "nimbus.ico")
-    if sys.platform == "darwin":
-        iconset = TARGET / "nimbus.iconset"
-        iconset.mkdir(exist_ok=True)
-        for size in (16, 32, 128, 256, 512):
-            render(svg, size).save(str(iconset / f"icon_{size}x{size}.png"))
-            render(svg, size * 2).save(str(iconset / f"icon_{size}x{size}@2x.png"))
-        subprocess.run(["iconutil", "-c", "icns", str(iconset)], check=True)
 
 
 if __name__ == "__main__":

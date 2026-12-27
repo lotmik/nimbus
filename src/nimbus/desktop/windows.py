@@ -148,8 +148,6 @@ kernel32.GetModuleHandleW.restype = wintypes.HMODULE
 
 
 class KeyboardHook:
-    needs_permission = False
-
     def __init__(self, state: TypingState) -> None:
         self._state = state
         self._dead_keys = DeadKeys()

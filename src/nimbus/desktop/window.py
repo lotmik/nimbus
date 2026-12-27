@@ -35,7 +35,7 @@ class NimbusWindow(QWidget):
         self,
         store: RuleStore,
         settings: SettingsStore,
-        fix_problem: Callable[[], None],
+        retry: Callable[[], None],
     ) -> None:
         super().__init__()
         self.setObjectName("page")
@@ -47,13 +47,13 @@ class NimbusWindow(QWidget):
         self._rules = store.load_rules()
 
         self._banner_text = QLabel(wordWrap=True)
-        self._banner_button = QPushButton()
-        self._banner_button.clicked.connect(fix_problem)
+        try_again = QPushButton("Try Again")
+        try_again.clicked.connect(lambda: retry())
         self._banner = QFrame(objectName="banner")
         banner = QHBoxLayout(self._banner)
         banner.setContentsMargins(16, 12, 12, 12)
         banner.addWidget(self._banner_text, 1)
-        banner.addWidget(self._banner_button)
+        banner.addWidget(try_again)
         self._banner.hide()
 
         self.switch = Switch()
@@ -121,9 +121,8 @@ class NimbusWindow(QWidget):
         self._restyle()
         self._show_rules()
 
-    def show_problem(self, text: str, button: str) -> None:
+    def show_problem(self, text: str) -> None:
         self._banner_text.setText(text)
-        self._banner_button.setText(button)
         self._banner.setVisible(bool(text))
 
     def edit_rule(self, index: int | None = None) -> None:

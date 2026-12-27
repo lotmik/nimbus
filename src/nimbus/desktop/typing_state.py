@@ -1,4 +1,4 @@
-"""What both keyboard hooks share: following the typed text and finding triggers."""
+"""Follows the typed text and finds triggers."""
 from __future__ import annotations
 
 import unicodedata
