@@ -1,0 +1,20 @@
+Source: nimbus-text
+Section: utils
+Priority: optional
+Maintainer: lotmik <73214257+lotmik@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), appstream, desktop-file-utils, gir1.2-gtk-4.0, libxkbcommon0, make, python3, python3-gi, xkb-data
+Standards-Version: 4.7.0
+Homepage: https://github.com/lotmik/nimbus
+
+Package: nimbus-text
+Architecture: all
+Depends: ${misc:Depends}, gir1.2-adw-1 (>= 1.5), gir1.2-gtk-4.0, hicolor-icon-theme, libxkbcommon0, python3 (>= 3.11), python3-gi, systemd, udev
+Recommends: libx11-6, x11-xkb-utils
+Description: text expander that works like text replacement on iOS
+ Nimbus replaces short triggers with longer text in any app. Type @@ and press
+ Space, and your email address appears. You manage your snippets in a small
+ window instead of config files.
+ .
+ Nimbus reads the keyboard to notice triggers. For that, this package installs
+ a udev rule that lets the logged-in user read keyboards directly, which also
+ applies to other programs running under that account.

@@ -10,10 +10,35 @@
   </developer>
   <description>
     <p>
-      Type a short trigger and press Space, Enter or Tab. Nimbus replaces it
-      with the text you saved for it, like text replacement on iOS.
+      Nimbus types the texts you use all the time. Save a short trigger such as
+      “@@” together with your email address. From then on, type “@@” and press
+      Space, and your address appears, in any app.
+    </p>
+    <p>It is made for everything you would otherwise look up or type again:</p>
+    <ul>
+      <li>Your email address, postal address, phone number or IBAN</li>
+      <li>Replies and signatures you send often, also with several lines</li>
+      <li>Characters missing from your keyboard, such as → or –</li>
+    </ul>
+    <p>
+      You manage your snippets in one small window, without config files. A
+      trigger only matches a whole word that you complete with Space, Enter,
+      Tab or a punctuation mark, so it does not fire inside other words.
+    </p>
+    <p>
+      Nimbus reads your keyboard to notice triggers. It keeps only the current
+      word in memory, never writes it to disk, and has no network code. The
+      permission it installs also lets other programs in your account read the
+      keyboard.
     </p>
   </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#c4dcfa</color>
+    <color type="primary" scheme_preference="dark">#16325c</color>
+  </branding>
+  <categories>
+    <category>Utility</category>
+  </categories>
   <keywords>
     <keyword>text expander</keyword>
     <keyword>text replacement</keyword>
@@ -22,14 +47,35 @@
   </keywords>
   <launchable type="desktop-id">io.github.lotmik.Nimbus.desktop</launchable>
   <url type="homepage">https://github.com/lotmik/nimbus</url>
+  <url type="vcs-browser">https://github.com/lotmik/nimbus</url>
+  <url type="help">https://github.com/lotmik/nimbus/blob/main/docs/linux.md</url>
   <url type="bugtracker">https://github.com/lotmik/nimbus/issues</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/lotmik/nimbus/main/docs/screenshot.png</image>
+      <caption>Your triggers and the texts that replace them</caption>
+      <image type="source" width="1112" height="1312">https://raw.githubusercontent.com/lotmik/nimbus/main/docs/store/rules.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Edit a trigger and its replacement</caption>
+      <image type="source" width="1112" height="1312">https://raw.githubusercontent.com/lotmik/nimbus/main/docs/store/edit-rule.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Nimbus follows the dark style of your system</caption>
+      <image type="source" width="1112" height="1312">https://raw.githubusercontent.com/lotmik/nimbus/main/docs/store/rules-dark.png</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
   <releases>
+    <release version="1.1.2" date="2026-12-27">
+      <url type="details">https://github.com/lotmik/nimbus/releases/tag/v1.1.2</url>
+      <description>
+        <p>Nimbus has a full page in software centers, with a detailed description and new screenshots.</p>
+      </description>
+    </release>
     <release version="1.1.1" date="2026-12-27"/>
     <release version="1.1.0" date="2026-12-27"/>
     <release version="1.0.4" date="2026-12-27"/>
