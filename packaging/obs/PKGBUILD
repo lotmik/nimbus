@@ -10,8 +10,8 @@ depends=('gtk4' 'hicolor-icon-theme' 'libadwaita>=1.5' 'libxkbcommon' 'python>=3
 optdepends=('xorg-setxkbmap: follow the keyboard layout on X11')
 checkdepends=('xkeyboard-config')
 install=nimbus-text.install
-source=("$pkgname-$pkgver.tar.gz" 'nimbus-text.install')
-sha256sums=('SKIP' 'SKIP')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
 
 check() {
   make -C "$pkgname-$pkgver" test
