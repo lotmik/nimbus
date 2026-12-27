@@ -108,6 +108,10 @@ jobs:
         run: |
           Start-Process .\Nimbus-Setup.exe -Wait -ArgumentList '/VERYSILENT'
           Get-Item "$env:LOCALAPPDATA\Programs\Nimbus\Nimbus.exe"
+      - name: Close the windows a new runner opens
+        shell: pwsh
+        run: |
+          Stop-Process -Name WWAHost, CloudExperienceHost, UserOOBEBroker, wsl, WindowsTerminal -Force -ErrorAction SilentlyContinue
       - name: Type in real apps
         shell: bash
         run: python tests/check_desktop.py "$LOCALAPPDATA/Programs/Nimbus/Nimbus.exe"

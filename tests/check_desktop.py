@@ -149,6 +149,22 @@ class WindowsKeys:
         self.api.user32.mouse_event(2, 0, 0, 0, 0)
         self.api.user32.mouse_event(4, 0, 0, 0, 0)
 
+    def front(self, title: str | None, kind: str | None) -> None:
+        """Put a window on top. Other programs of a test machine can cover it."""
+        user32 = self.api.user32
+        user32.FindWindowW.restype = ctypes.c_void_p
+        user32.SetWindowPos.argtypes = [
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.c_int, ctypes.c_uint,
+        ]  # fmt: skip
+        self.target = (title, kind)
+        window = user32.FindWindowW(kind, title)
+        if window and user32.GetForegroundWindow() != window:
+            user32.SetWindowPos(window, -1, 0, 0, 900, 650, 0x40)  # Topmost.
+            user32.SetCursorPos(400, 300)
+            self.click()
+            time.sleep(1)
+
     def layout(self, name: str) -> None:
         user32 = self.api.user32
         user32.LoadKeyboardLayoutW.restype = ctypes.c_void_p
@@ -263,6 +279,7 @@ def main() -> int:
 
     def check(name: str, action, expected: str, read) -> None:  # type: ignore[no-untyped-def]
         nonlocal failures
+        keys.front(*keys.target)
         keys.clear()
         wait_for(read, "", 3)
         action()
@@ -306,6 +323,7 @@ def main() -> int:
     keys.api.user32.SetCursorPos(400, 300)
     keys.click()
     time.sleep(1)
+    keys.front("Nimbus test", None)
     screenshot("browser")
 
     def typing(text: str):  # type: ignore[no-untyped-def]
@@ -337,6 +355,7 @@ def main() -> int:
     print("Notepad")
     subprocess.Popen(["notepad.exe"])
     time.sleep(5)
+    keys.front(None, "Notepad")
     keys.layout("00000409")
     for name, text, expected in CASES:
         expected = expected.replace("⏎", "\n").replace("⇥", "\t")

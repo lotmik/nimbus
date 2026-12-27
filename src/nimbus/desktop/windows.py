@@ -22,6 +22,7 @@ WM_QUIT = 0x0012
 WM_KEYDOWN = 0x0100
 WM_SYSKEYDOWN = 0x0104
 WM_TIMER = 0x0113
+WM_CHAR = 0x0102
 LLKHF_EXTENDED = 0x01
 
 VK_BACK, VK_TAB, VK_RETURN, VK_SPACE = 0x08, 0x09, 0x0D, 0x20
@@ -37,6 +38,9 @@ MODIFIERS = {
 }  # fmt: skip
 # Chinese, Japanese and Korean: an input method sits between the keys and the text.
 INPUT_METHOD_LANGUAGES = {0x04, 0x11, 0x12}
+# The editor of Windows 11 Notepad. It loses characters that are typed faster
+# than it reads them, so it gets each one as a message instead.
+MESSAGE_WINDOWS = {"RichEditD2DPT"}
 
 INPUT_KEYBOARD = 1
 KEYEVENTF_EXTENDEDKEY = 0x1
@@ -124,6 +128,10 @@ user32.GetAsyncKeyState.restype = ctypes.c_short
 user32.GetKeyState.argtypes = [ctypes.c_int]
 user32.GetKeyState.restype = ctypes.c_short
 user32.GetForegroundWindow.restype = wintypes.HWND
+user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+user32.PostMessageW.argtypes = [
+    wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+]  # fmt: skip
 user32.GetGUIThreadInfo.argtypes = [wintypes.DWORD, ctypes.POINTER(GUITHREADINFO)]
 user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.c_void_p]
 user32.GetWindowThreadProcessId.restype = wintypes.DWORD
@@ -286,6 +294,10 @@ class KeyboardHook:
         Keys that are still held (AltGr right after typing "@") would turn the
         text into shortcuts, so they are lifted for the replacement.
         """
+        window = self._window[1]
+        if window and _class_name(window) in MESSAGE_WINDOWS:
+            # A program reads posted messages before keys: the text comes first.
+            return _post(window, match) and self._send([_press(event)])
         held = [
             key
             for key in (
@@ -310,14 +322,11 @@ class KeyboardHook:
         ]
         inputs += [_key(key) for key in reversed(held) if key not in late]
         # Only the press: the release follows when the user lets go of the key.
-        inputs.append(
-            _input(
-                event.vkCode,
-                event.scanCode,
-                KEYEVENTF_EXTENDEDKEY if event.flags & LLKHF_EXTENDED else 0,
-            )
-        )
+        inputs.append(_press(event))
         inputs += [_key(key) for key in late]
+        return self._send(inputs)
+
+    def _send(self, inputs: list[INPUT]) -> bool:
         array = (INPUT * len(inputs))(*inputs)
         # Without the hook, Windows need not ask Nimbus about every key it sends.
         # A long text would otherwise exceed the time a hook has to answer.
@@ -331,6 +340,22 @@ class KeyboardHook:
     def _reset(self) -> None:
         self._state.reset()
         self._dead_keys.reset()
+
+
+def _post(window: int, match: ReplacementMatch) -> bool:
+    """Replace the trigger with character messages."""
+    text = "\b" * len(match.trigger)
+    text += normalize_newlines(match.replacement).replace("\n", "\r")
+    for unit in utf16_units(text):
+        if not user32.PostMessageW(window, WM_CHAR, unit, 1):
+            return False  # Refused: the window of an administrator.
+    return True
+
+
+def _class_name(window: int) -> str:
+    name = ctypes.create_unicode_buffer(64)
+    user32.GetClassNameW(window, name, len(name))
+    return name.value
 
 
 def _focus() -> tuple[tuple[int | None, int | None], int | None]:
@@ -357,6 +382,12 @@ def _input(key: int, scan: int, flags: int) -> INPUT:
     item = INPUT(type=INPUT_KEYBOARD)
     item.ki = KEYBDINPUT(key, scan, flags, 0, OWN_INPUT)
     return item
+
+
+def _press(event: KBDLLHOOKSTRUCT) -> INPUT:
+    """The key that completed the trigger, pressed again."""
+    flags = KEYEVENTF_EXTENDEDKEY if event.flags & LLKHF_EXTENDED else 0
+    return _input(event.vkCode, event.scanCode, flags)
 
 
 def _key(key: int, up: bool = False) -> INPUT:

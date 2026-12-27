@@ -8,6 +8,10 @@ The [GitHub releases](https://github.com/lotmik/nimbus/releases) are filled from
 
 - `!`, `?`, `:`, `;` and `…` complete a trigger again, like a full stop and a comma. `brb!` becomes "Be right back!". Other symbols, such as `-`, `/` or `)`, still do nothing.
 
+### Fixed
+
+- **Windows 11:** in Notepad, a replacement arrived with wrong letters, such as `jane.mmmmmmm` instead of an email address.
+
 ### Removed
 
 - The macOS beta. Nimbus supports Windows and Linux.
