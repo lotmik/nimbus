@@ -11,7 +11,7 @@ UDEVDIR ?= /etc/udev/rules.d
 MODULESDIR ?= /etc/modules-load.d
 
 NFPM ?= nfpm
-SOURCES := $(patsubst src/%,%,$(shell find src/nimbus -name '*.py'))
+SOURCES := $(patsubst src/%,%,$(shell find src/nimbus -name '*.py' -not -path '*/desktop/*'))
 
 .PHONY: install install-app install-system activate uninstall test packages clean
 

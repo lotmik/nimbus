@@ -7,8 +7,12 @@ from nimbus import __version__
 
 
 def main() -> int:
+    if sys.platform in ("win32", "darwin"):
+        from nimbus.desktop.app import run_app as run_desktop_app
+
+        return run_desktop_app()
     parser = argparse.ArgumentParser(
-        prog="nimbus", description="iOS-style text replacement for Linux"
+        prog="nimbus", description="iOS-style text replacement"
     )
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument(

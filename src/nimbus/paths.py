@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 
@@ -9,11 +10,16 @@ SERVICE_NAME = f"{APP_ID}.service"
 
 
 def config_home() -> Path:
+    if sys.platform == "win32":
+        return Path(os.environ["APPDATA"])
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support"
     return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 
 
 def config_dir() -> Path:
-    return config_home() / "nimbus"
+    name = "Nimbus" if sys.platform in ("win32", "darwin") else "nimbus"
+    return config_home() / name
 
 
 def rules_path() -> Path:
