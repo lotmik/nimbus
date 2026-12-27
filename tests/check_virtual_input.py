@@ -154,7 +154,8 @@ def main() -> int:
     ]
     cases += [("(@@ ", f"({by_trigger['@@']} "), ("a@@ ", "a@@ ")]
     cases += [("brb. ", "Be right back. "), ("brb, ", "Be right back, ")]
-    cases += [(text, text) for text in ("brb! ", "brb? ", "brb: ", "(@@) ")]
+    cases += [(f"brb{end} ", f"Be right back{end} ") for end in "!?:;…"]
+    cases += [(text, text) for text in ("brb- ", "brb/ ", "brb# ", "(@@) ")]
     if "--own-rules" in sys.argv:
         rules = RuleStore().load_rules()
         cases = [(r.trigger + end, r.replacement + end) for r in rules for end in " \n\t"]

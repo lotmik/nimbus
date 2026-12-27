@@ -2,6 +2,12 @@
 
 The [GitHub releases](https://github.com/lotmik/nimbus/releases) are filled from this file. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.1.1 (2026-12-27)
+
+### Changed
+
+- `!`, `?`, `:`, `;` and `…` complete a trigger again, like a full stop and a comma. `brb!` becomes "Be right back!". Other symbols, such as `-`, `/` or `)`, still do nothing.
+
 ## 1.1.0 (2026-12-27)
 
 Nimbus now runs on Windows and, as a beta, on macOS.

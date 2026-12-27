@@ -55,7 +55,8 @@ CASES = [
     ("corrected typo", "omx<w ", "On my way! "),
     ("several in a row", "omw omw omw ", "On my way! " * 3),
     ("comma", "hi (omw, ok", "hi (On my way!, ok"),
-    ("other symbols", "(omw) ", "(omw) "),
+    ("question and exclamation mark", "omw? @@! ", f"On my way!? {MAIL}! "),
+    ("other symbols", "(omw) omw- ", "(omw) omw- "),
 ]
 
 PAGE = """<!doctype html><meta charset=utf-8><title>Nimbus test</title>

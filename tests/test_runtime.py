@@ -26,6 +26,12 @@ class ReplacementRuntimeTest(unittest.TestCase):
             "brb  ": ["brb"],
             "brb.": ["brb"],
             "brb,": ["brb"],
+            "brb!": ["brb"],
+            "brb?": ["brb"],
+            "brb:": ["brb"],
+            "brb;": ["brb"],
+            "brb…": ["brb"],
+            "brb?!": ["brb"],
             "(brb ": ["brb"],
             "(brb.": ["brb"],
             "@@ ": ["@@"],
@@ -41,7 +47,7 @@ class ReplacementRuntimeTest(unittest.TestCase):
                 self.assertEqual(type_into(ReplacementRuntime(RULES), text), expected)
 
     def test_does_not_match_inside_larger_words(self) -> None:
-        for text in ("xxbrb ", "brbx ", "user@@ ", "@@@@ ", "--- ", ".... ", "brb", "brb! ", "brb? ", "brb: ", "brb; ", "(brb) ", '"brb" '):
+        for text in ("xxbrb ", "brbx ", "user@@ ", "@@@@ ", "--- ", ".... ", "brb", "brb- ", "brb/ ", "brb# ", "brb@ ", "(brb) ", '"brb" '):
             with self.subTest(text=text):
                 self.assertEqual(type_into(ReplacementRuntime(RULES), text), [])
 

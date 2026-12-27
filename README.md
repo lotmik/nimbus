@@ -70,7 +70,7 @@ Terminal commands, Arch, openSUSE and everything else about Linux is in the [Lin
 
 Click **New Rule** (on Linux **+**), enter `omw` as the trigger and `On my way!` as the replacement, and save. Then type `omw` and a space in any app.
 
-- Space, Enter, Tab, a full stop or a comma completes a trigger. `brb.` becomes "Be right back." Other symbols do nothing: `brb!` stays as you typed it.
+- Space, Enter and Tab complete a trigger. So do the marks that end a sentence or clause: `.` `,` `!` `?` `:` `;` `…`. `brb!` becomes "Be right back!" Other symbols do nothing: `brb-` stays as you typed it.
 - Triggers are case-sensitive, cannot contain spaces, and only match whole words. `omw` does nothing inside `bromwich`.
 - Line breaks are typed as Shift+Enter, so chat apps do not send the message early.
 

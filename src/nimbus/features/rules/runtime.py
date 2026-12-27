@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from nimbus.features.rules.models import Rule
 
 
-# Besides Space, Enter and Tab, only these characters complete a trigger.
-COMPLETING_CHARS = frozenset(".,")
+# Besides Space, Enter and Tab, only the characters that end a sentence or a
+# clause complete a trigger.
+COMPLETING_CHARS = frozenset(".,!?:;…")
 
 # Characters that may stand directly before a trigger, as in "(brb".
 BOUNDARY_CHARS = frozenset(".,!?;:()[]{}<\"'„“”‚‘’«»")
@@ -37,7 +38,7 @@ class ReplacementRuntime:
         self._token = self._token[:-1]
 
     def push_text(self, text: str) -> ReplacementMatch | None:
-        """Add typed text. A full stop or comma completes a trigger."""
+        """Add typed text. Punctuation after a trigger completes it."""
         if text in COMPLETING_CHARS:
             match = self._find_match()
             if match is not None and not self._continues_trigger(match, text):
