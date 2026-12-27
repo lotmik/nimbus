@@ -23,7 +23,8 @@
     <p>
       You manage your snippets in one small window, without config files. A
       trigger only matches a whole word that you complete with Space, Enter,
-      Tab or a punctuation mark, so it does not fire inside other words.
+      Tab, or a mark such as a full stop or question mark, so it does not fire
+      inside other words.
     </p>
     <p>
       Nimbus reads your keyboard to notice triggers. It keeps only the current

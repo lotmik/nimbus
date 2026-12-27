@@ -7,7 +7,6 @@ The [GitHub releases](https://github.com/lotmik/nimbus/releases) are filled from
 ### Added
 
 - **Linux:** Nimbus has a full page in software centers, with a detailed description and new screenshots.
-- **Linux:** build files for Fedora COPR and the openSUSE Build Service.
 
 ## 1.1.1 (2026-12-27)
 
