@@ -1,6 +1,8 @@
-# Nimbus
+# Nimbus: text expander for Linux
 
-Text replacement for Linux that works like the one on iOS. Type a short trigger, press Space, and the full text appears. It works in every app because Nimbus types the text like a keyboard.
+Nimbus brings the text replacement from iOS to Linux. Type a short trigger, press Space, and the full text appears. It works across apps on Wayland and X11, because Nimbus types the text like a keyboard.
+
+If you know TextExpander or espanso: Nimbus only replaces text, and you manage your snippets in a small GNOME-style window instead of config files.
 
 | You type | You get |
 | --- | --- |
@@ -17,7 +19,7 @@ Text replacement for Linux that works like the one on iOS. Type a short trigger,
 - **Replies you write often:** `ty` becomes a full thank-you message.
 - **Signatures:** `br` becomes your closing line and your name.
 - **Characters missing from your keyboard:** `->` becomes →, `--` becomes –.
-- **Typos you keep making:** `teh` becomes "the".
+- **Autocorrect for your own typos:** `teh` becomes "the".
 
 ## Install
 
