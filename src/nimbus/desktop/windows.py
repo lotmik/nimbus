@@ -32,6 +32,7 @@ VK_LSHIFT, VK_RSHIFT, VK_LCONTROL, VK_RCONTROL, VK_LMENU, VK_RMENU = range(0xA0,
 VK_PACKET = 0xE7
 MOUSE_BUTTONS = (0x01, 0x02, 0x04)
 WHITESPACE = (VK_SPACE, VK_RETURN, VK_TAB)
+WHITESPACE_TEXT = {VK_SPACE: " ", VK_RETURN: "\r", VK_TAB: "\t"}
 MODIFIERS = {
     VK_SHIFT, VK_CONTROL, VK_MENU, VK_CAPITAL, VK_LWIN, VK_RWIN, VK_NUMLOCK,
     VK_SCROLL, VK_LSHIFT, VK_RSHIFT, VK_LCONTROL, VK_RCONTROL, VK_LMENU, VK_RMENU,
@@ -40,6 +41,7 @@ MODIFIERS = {
 INPUT_METHOD_LANGUAGES = {0x04, 0x11, 0x12}
 # The editor of Windows 11 Notepad. It loses characters that are typed faster
 # than it reads them, so it gets each one as a message instead.
+# Keys sent to it can also lose their Shift, so the completing one goes this way too.
 MESSAGE_WINDOWS = {"RichEditD2DPT"}
 
 INPUT_KEYBOARD = 1
@@ -243,7 +245,7 @@ class KeyboardHook:
                 self._state.backspace()
             return False
         if key in WHITESPACE and not self._dead_keys.pending:
-            match = self._state.whitespace()
+            match, text = self._state.whitespace(), WHITESPACE_TEXT[key]
         else:
             text = self._text(event, layout, control and alt)
             if text is None:
@@ -252,7 +254,7 @@ class KeyboardHook:
             match = self._state.text(text) if text else None
         if match is None:
             return False
-        return self._expand(match, event)
+        return self._expand(match, event, text)
 
     def _text(
         self, event: KBDLLHOOKSTRUCT, layout: int | None, altgr: bool
@@ -287,7 +289,9 @@ class KeyboardHook:
             return None
         return self._dead_keys.feed(text, is_dead=length < 0)
 
-    def _expand(self, match: ReplacementMatch, event: KBDLLHOOKSTRUCT) -> bool:
+    def _expand(
+        self, match: ReplacementMatch, event: KBDLLHOOKSTRUCT, completing: str
+    ) -> bool:
         """Replace the trigger, then press the key that completed it.
 
         One SendInput call cannot be interrupted by what the user types next.
@@ -296,8 +300,7 @@ class KeyboardHook:
         """
         window = self._window[1]
         if window and _class_name(window) in MESSAGE_WINDOWS:
-            # A program reads posted messages before keys: the text comes first.
-            return _post(window, match) and self._send([_press(event)])
+            return _post(window, match, completing)
         held = [
             key
             for key in (
@@ -342,13 +345,16 @@ class KeyboardHook:
         self._dead_keys.reset()
 
 
-def _post(window: int, match: ReplacementMatch) -> bool:
-    """Replace the trigger with character messages."""
-    text = "\b" * len(match.trigger)
-    text += normalize_newlines(match.replacement).replace("\n", "\r")
+def _post(window: int, match: ReplacementMatch, completing: str) -> bool:
+    """Replace the trigger with messages, then type the completing character."""
+    scan = user32.MapVirtualKeyW(VK_BACK, 0)
+    for _ in match.trigger:  # This editor ignores Backspace as a character.
+        if not user32.PostMessageW(window, WM_KEYDOWN, VK_BACK, 1 | scan << 16):
+            return False  # Refused: the window of an administrator.
+    text = normalize_newlines(match.replacement).replace("\n", "\r") + completing
     for unit in utf16_units(text):
         if not user32.PostMessageW(window, WM_CHAR, unit, 1):
-            return False  # Refused: the window of an administrator.
+            return False
     return True
 
 
