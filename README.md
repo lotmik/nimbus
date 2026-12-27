@@ -4,9 +4,9 @@
 
 # Nimbus
 
-**The text expander for Windows, macOS and Linux.**
+**An iOS-style text expander for Windows and Linux.**
 
-Type `@@`, press Space, and your email address appears. In any app, like text replacement on iOS.
+Type `@@`, press Space, and your email address appears. In any app, like text replacement on iOS, iPadOS, or MacOS.
 
 [![Latest release](https://img.shields.io/github/v/release/lotmik/nimbus?label=release&color=3584e4)](https://github.com/lotmik/nimbus/releases/latest)
 [![Build](https://github.com/lotmik/nimbus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lotmik/nimbus/actions/workflows/ci.yml)
@@ -16,8 +16,6 @@ Type `@@`, press Space, and your email address appears. In any app, like text re
 [**Download**](#download) · [Use](#use) · [Privacy](#privacy) · [Limits](#limits) · [Linux guide](docs/linux.md)
 
 <img src="docs/screenshot.png" width="760" alt="The Nimbus window with a list of rules, and the dialog for editing a rule">
-
-<sub>Nimbus on Linux. On Windows and macOS, the window has the same layout.</sub>
 
 </div>
 
