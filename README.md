@@ -26,7 +26,6 @@ Type `@@`, press Space, and your email address appears. In any app.
 - **Replies you write often:** `ty` becomes a full thank-you message.
 - **Signatures:** `br` becomes your closing line and your name.
 - **Characters missing from your keyboard:** `->` becomes →, `--` becomes –.
-- **Autocorrect for your own typos:** `teh` becomes "the".
 
 If you know TextExpander or espanso: Nimbus only replaces text, and you manage your snippets in a small window instead of config files.
 
