@@ -70,22 +70,15 @@ All rules are in one file. Copy it to use them on another computer, on any syste
 
 ## Compared with other apps
 
-Nimbus only replaces text. You manage your rules in a small window, and there is no account. If you need more than that, another app may suit you better:
+| | **Nimbus** | [espanso](https://espanso.org) | [AutoKey](https://github.com/autokey/autokey) | [TextExpander](https://textexpander.com) |
+| --- | :---: | :---: | :---: | :---: |
+| **Free and open source** | **✓** | ✓ | ✓ | – |
+| **Windows and Linux** | **✓** | ✓ | Linux only | Not on Linux |
+| **Wayland** | **✓** | Experimental | Beta | – |
+| **Rules in a window, no config files** | **✓** | – | ✓ | ✓ |
+| **No account** | **✓** | ✓ | ✓ | – |
 
-| | **Nimbus** | [espanso](https://espanso.org) | [AutoKey](https://github.com/autokey/autokey) | [Beeftext](https://beeftext.org) | [TextExpander](https://textexpander.com) |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| **Price** | Free | Free | Free | Free | 5 snippets free, then from $5 a month, billed yearly |
-| **Open source** | ✓ | ✓ | ✓ | ✓ | – |
-| **Windows** | ✓ | ✓ | – | ✓ | ✓ |
-| **Linux** | ✓ | ✓ | ✓ | – | – |
-| **Linux with Wayland** | ✓ | Experimental | Beta | – | – |
-| **Edit snippets in a window** | ✓ | –, text files | ✓ | ✓ | ✓ |
-| **Works without an account** | ✓ | ✓ | ✓ | ✓ | – |
-| **Insert the date** | – | ✓ | ✓ | ✓ | ✓ |
-| **Run scripts** | – | ✓ | ✓ | ✓ | ✓ |
-| **Also runs on** | – | macOS | – | – | macOS, iOS, Android |
-
-As of December 2026, according to each project. Beeftext is in [maintenance mode](https://github.com/xmichelo/Beeftext/wiki/Beeftext-is-now-in-maintenance-mode): it gets fixes, but no new features.
+As of December 2026.
 
 ## Privacy
 
