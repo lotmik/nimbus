@@ -1,0 +1,21 @@
+<services>
+  <service name="obs_scm">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/lotmik/nimbus.git</param>
+    <param name="filename">nimbus-text</param>
+    <param name="revision">@PARENT_TAG@</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="versionrewrite-pattern">v(.*)</param>
+    <param name="extract">packaging/nimbus-text.spec</param>
+    <param name="extract">packaging/obs/PKGBUILD</param>
+    <param name="extract">packaging/obs/nimbus-text.install</param>
+    <param name="extract">packaging/obs/nimbus-text.dsc</param>
+    <param name="extract">packaging/obs/debian.*</param>
+  </service>
+  <service name="set_version"/>
+  <service name="tar" mode="buildtime"/>
+  <service name="recompress" mode="buildtime">
+    <param name="file">*.tar</param>
+    <param name="compression">gz</param>
+  </service>
+</services>

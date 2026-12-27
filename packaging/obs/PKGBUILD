@@ -1,0 +1,25 @@
+# Maintainer: lotmik <73214257+lotmik@users.noreply.github.com>
+pkgname=nimbus-text
+pkgver=0
+pkgrel=1
+pkgdesc='Text expander that works like text replacement on iOS'
+arch=('any')
+url='https://github.com/lotmik/nimbus'
+license=('MIT')
+depends=('gtk4' 'hicolor-icon-theme' 'libadwaita>=1.5' 'libxkbcommon' 'python>=3.11' 'python-gobject' 'systemd')
+optdepends=('xorg-setxkbmap: follow the keyboard layout on X11')
+checkdepends=('xkeyboard-config')
+install=nimbus-text.install
+source=("$pkgname-$pkgver.tar.gz" 'nimbus-text.install')
+sha256sums=('SKIP' 'SKIP')
+
+check() {
+  make -C "$pkgname-$pkgver" test
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install DESTDIR="$pkgdir" PREFIX=/usr UDEVDIR=/usr/lib/udev/rules.d \
+    MODULESDIR=/usr/lib/modules-load.d
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

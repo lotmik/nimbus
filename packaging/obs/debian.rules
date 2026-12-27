@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/nimbus-text PREFIX=/usr \
+		UDEVDIR=/usr/lib/udev/rules.d MODULESDIR=/usr/lib/modules-load.d
+
+override_dh_auto_test:
+	$(MAKE) test
+	desktop-file-validate data/io.github.lotmik.Nimbus.desktop
+	appstreamcli validate --no-net data/io.github.lotmik.Nimbus.metainfo.xml
+
+override_dh_auto_clean:
+
+# Nimbus starts its user service itself when its window opens for the first time.
+override_dh_installsystemduser:
