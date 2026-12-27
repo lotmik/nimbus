@@ -13,7 +13,7 @@ Type `@@`, press Space, and your email address appears. In any app, like text re
 ![Platforms: Windows, Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-3584e4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3584e4)](LICENSE)
 
-[**Download**](#download) · [Use](#use) · [Privacy](#privacy) · [Limits](#limits)
+[**Download**](#download) · [Use](#use) · [Compare](#compared-with-other-apps) · [Privacy](#privacy) · [Limits](#limits)
 
 <img src="docs/screenshot.png" width="760" alt="The Nimbus window with a list of rules, and the dialog for editing a rule">
 
@@ -26,8 +26,6 @@ Type `@@`, press Space, and your email address appears. In any app, like text re
 - **Replies you write often:** `ty` becomes a full thank-you message.
 - **Signatures:** `br` becomes your closing line and your name.
 - **Characters missing from your keyboard:** `->` becomes →, `--` becomes –.
-
-If you know TextExpander or espanso: Nimbus only replaces text, and you manage your snippets in a small window instead of config files. It is free, open source, and needs no account.
 
 ## Download
 
@@ -69,6 +67,25 @@ All rules are in one file. Copy it to use them on another computer, on any syste
 | --- | --- |
 | Windows | `%APPDATA%\Nimbus\rules.json` |
 | Linux | `~/.config/nimbus/rules.json` |
+
+## Compared with other apps
+
+Nimbus only replaces text. You manage your rules in a small window, and there is no account. If you need more than that, another app may suit you better:
+
+| | **Nimbus** | [espanso](https://espanso.org) | [AutoKey](https://github.com/autokey/autokey) | [Beeftext](https://beeftext.org) | [TextExpander](https://textexpander.com) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Price** | Free | Free | Free | Free | 5 snippets free, then from $5 a month, billed yearly |
+| **Open source** | ✓ | ✓ | ✓ | ✓ | – |
+| **Windows** | ✓ | ✓ | – | ✓ | ✓ |
+| **Linux** | ✓ | ✓ | ✓ | – | – |
+| **Linux with Wayland** | ✓ | Experimental | Beta | – | – |
+| **Edit snippets in a window** | ✓ | –, text files | ✓ | ✓ | ✓ |
+| **Works without an account** | ✓ | ✓ | ✓ | ✓ | – |
+| **Insert the date** | – | ✓ | ✓ | ✓ | ✓ |
+| **Run scripts** | – | ✓ | ✓ | ✓ | ✓ |
+| **Also runs on** | – | macOS | – | – | macOS, iOS, Android |
+
+As of December 2026, according to each project. Beeftext is in [maintenance mode](https://github.com/xmichelo/Beeftext/wiki/Beeftext-is-now-in-maintenance-mode): it gets fixes, but no new features.
 
 ## Privacy
 
