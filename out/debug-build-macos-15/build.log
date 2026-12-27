@@ -1,0 +1,84 @@
+102 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+102 INFO: Python: 3.13.17
+128 INFO: Platform: macOS-15.8.3-arm64-arm-64bit-Mach-O
+129 INFO: Python environment: /Library/Frameworks/Python.framework/Versions/3.13
+136 INFO: Module search paths (PYTHONPATH):
+['/Users/runner/work/nimbus/nimbus',
+ '/Library/Frameworks/Python.framework/Versions/3.13/lib/python313.zip',
+ '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13',
+ '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload',
+ '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages',
+ '/Users/runner/work/nimbus/nimbus/packaging/desktop',
+ '/Users/runner/work/nimbus/nimbus/src']
+346 INFO: Appending 'datas' from .spec
+347 INFO: checking Analysis
+347 INFO: Building Analysis because Analysis-00.toc is non existent
+347 INFO: Looking for Python shared library...
+358 INFO: Using Python shared library: /Library/Frameworks/Python.framework/Versions/3.13/Python
+358 INFO: Running Analysis Analysis-00.toc
+358 INFO: Target bytecode optimization level: 0
+358 INFO: Initializing module dependency graph...
+360 INFO: Initializing module graph hook caches...
+375 INFO: Analyzing modules for base_library.zip ...
+1037 INFO: Processing standard module hook 'hook-math.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+1378 INFO: Processing standard module hook 'hook-encodings.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+1879 INFO: Processing standard module hook 'hook-heapq.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+2973 INFO: Processing standard module hook 'hook-pickle.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+5280 INFO: Caching module dependency graph...
+5310 INFO: Analyzing /Users/runner/work/nimbus/nimbus/packaging/desktop/launch.py
+5323 INFO: Processing standard module hook 'hook-PySide6.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+5510 INFO: Processing standard module hook 'hook-shiboken6.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+5676 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+6625 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+7437 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+8342 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+8532 INFO: Processing standard module hook 'hook-xml.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+8601 INFO: Processing standard module hook 'hook-sysconfig.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+8611 INFO: Processing standard module hook 'hook-_osx_support.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+8614 INFO: Processing standard module hook 'hook-_ctypes.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+8641 INFO: Processing module hooks (post-graph stage)...
+8972 INFO: Processing standard module hook 'hook-PySide6.QtDBus.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+9138 INFO: Performing binary vs. data reclassification (125 entries)
+9199 INFO: Looking for ctypes DLLs
+9208 INFO: Analyzing run-time hooks ...
+9209 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+9212 INFO: Including run-time hook 'pyi_rth_pyside6.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+9213 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks/pre_find_module_path'
+9215 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from '/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/hooks'
+9224 INFO: Creating base_library.zip...
+9244 INFO: Looking for dynamic libraries
+9558 INFO: Warnings written to /Users/runner/work/nimbus/nimbus/build/nimbus/warn-nimbus.txt
+9564 INFO: Graph cross-reference written to /Users/runner/work/nimbus/nimbus/build/nimbus/xref-nimbus.html
+9687 INFO: checking PYZ
+9687 INFO: Building PYZ because PYZ-00.toc is non existent
+9687 INFO: Building PYZ (ZlibArchive) /Users/runner/work/nimbus/nimbus/build/nimbus/PYZ-00.pyz
+9838 INFO: Building PYZ (ZlibArchive) /Users/runner/work/nimbus/nimbus/build/nimbus/PYZ-00.pyz completed successfully.
+9842 INFO: EXE target arch: universal2
+9843 INFO: Code signing identity: None
+9849 INFO: checking PKG
+9849 INFO: Building PKG because PKG-00.toc is non existent
+9849 INFO: Building PKG (CArchive) Nimbus.pkg
+9860 INFO: Building PKG (CArchive) Nimbus.pkg completed successfully.
+9861 INFO: Bootloader /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/PyInstaller/bootloader/Darwin-64bit/runw
+9861 INFO: checking EXE
+9861 INFO: Building EXE because EXE-00.toc is non existent
+9861 INFO: Building EXE from EXE-00.toc
+9861 INFO: Copying bootloader EXE to /Users/runner/work/nimbus/nimbus/build/nimbus/Nimbus
+9862 INFO: Converting EXE to target arch (universal2)
+9864 INFO: Removing signature(s) from EXE
+9886 INFO: Modifying Mach-O image UUID(s) in EXE
+9889 INFO: Appending PKG archive to EXE
+9890 INFO: Fixing EXE headers for code signing
+9896 INFO: Re-signing the EXE
+9914 INFO: Building EXE from EXE-00.toc completed successfully.
+9916 INFO: checking COLLECT
+9916 INFO: Building COLLECT because COLLECT-00.toc is non existent
+9916 INFO: Building COLLECT COLLECT-00.toc
+19533 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+19537 INFO: checking BUNDLE
+19537 INFO: Building BUNDLE because BUNDLE-00.toc is non existent
+19538 INFO: Building BUNDLE BUNDLE-00.toc
+24176 INFO: Signing the BUNDLE...
+24543 INFO: Building BUNDLE BUNDLE-00.toc completed successfully.
+24545 INFO: Build complete! The results are available in: /Users/runner/work/nimbus/nimbus/dist
+created: /Users/runner/work/nimbus/nimbus/dist/Nimbus.dmg

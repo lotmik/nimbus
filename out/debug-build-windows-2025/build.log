@@ -1,0 +1,79 @@
+161 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+162 INFO: Python: 3.13.17
+183 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+183 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.13.17\x64
+187 INFO: Module search paths (PYTHONPATH):
+['D:\\a\\nimbus\\nimbus',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\python313.zip',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\DLLs',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages',
+ 'D:\\a\\nimbus\\nimbus\\packaging\\desktop',
+ 'D:\\a\\nimbus\\nimbus\\src']
+389 INFO: Appending 'datas' from .spec
+389 INFO: checking Analysis
+389 INFO: Building Analysis because Analysis-00.toc is non existent
+389 INFO: Looking for Python shared library...
+389 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.13.17\x64\python313.dll
+389 INFO: Running Analysis Analysis-00.toc
+389 INFO: Target bytecode optimization level: 0
+389 INFO: Initializing module dependency graph...
+391 INFO: Initializing module graph hook caches...
+403 INFO: Analyzing modules for base_library.zip ...
+1499 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+1836 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3132 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4085 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4626 INFO: Caching module dependency graph...
+4656 INFO: Analyzing D:\a\nimbus\nimbus\packaging\desktop\launch.py
+4668 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4809 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4978 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7387 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+10059 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+21428 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+23479 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+23563 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+23571 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+23599 INFO: Processing module hooks (post-graph stage)...
+23960 INFO: Performing binary vs. data reclassification (126 entries)
+23975 INFO: Looking for ctypes DLLs
+23984 INFO: Analyzing run-time hooks ...
+23985 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+23987 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+23989 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+23990 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+23997 INFO: Creating base_library.zip...
+24015 INFO: Looking for dynamic libraries
+24173 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\shiboken6']
+24173 INFO: Extra DLL search directories (PATH): ['C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\Lib\\site-packages\\PySide6']
+25160 INFO: Warnings written to D:\a\nimbus\nimbus\build\nimbus\warn-nimbus.txt
+25173 INFO: Graph cross-reference written to D:\a\nimbus\nimbus\build\nimbus\xref-nimbus.html
+25188 INFO: checking PYZ
+25188 INFO: Building PYZ because PYZ-00.toc is non existent
+25188 INFO: Building PYZ (ZlibArchive) D:\a\nimbus\nimbus\build\nimbus\PYZ-00.pyz
+25366 INFO: Building PYZ (ZlibArchive) D:\a\nimbus\nimbus\build\nimbus\PYZ-00.pyz completed successfully.
+25380 INFO: checking PKG
+25380 INFO: Building PKG because PKG-00.toc is non existent
+25380 INFO: Building PKG (CArchive) Nimbus.pkg
+25392 INFO: Building PKG (CArchive) Nimbus.pkg completed successfully.
+25393 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+25393 INFO: checking EXE
+25393 INFO: Building EXE because EXE-00.toc is non existent
+25393 INFO: Building EXE from EXE-00.toc
+25393 INFO: Copying bootloader EXE to D:\a\nimbus\nimbus\build\nimbus\Nimbus.exe
+25395 INFO: Copying icon to EXE
+25396 INFO: Copying version information to EXE
+25398 INFO: Copying 0 resources to EXE
+25398 INFO: Embedding manifest in EXE
+25400 INFO: Appending PKG archive to EXE
+25401 INFO: Fixing EXE headers
+25452 INFO: Building EXE from EXE-00.toc completed successfully.
+25453 INFO: checking COLLECT
+25454 INFO: Building COLLECT because COLLECT-00.toc is non existent
+25454 INFO: Building COLLECT COLLECT-00.toc
+25630 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+25632 INFO: Build complete! The results are available in: D:\a\nimbus\nimbus\dist
+
+Preprocessing

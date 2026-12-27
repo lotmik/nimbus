@@ -1,0 +1,43 @@
+qt.qpa.fonts: Populating font family aliases took 108 ms. Replace uses of missing font family "Cascadia Mono" with one that exists to avoid this cost. 
+Browser
+ok   space
+ok   enter
+ok   tab
+ok   punctuation
+ok   line break without sending
+ok   emoji and other scripts
+ok   long text
+ok   inside a word
+ok   corrected typo
+ok   several in a row
+ok   text around it
+FAIL click in between
+     expected 'omw '
+     got      'On my way! '
+ok   caps lock
+FAIL dead key
+     expected 'accent works '
+     got      'é '
+TextEdit
+Traceback (most recent call last):
+  File "/Users/runner/work/nimbus/nimbus/tests/check_desktop.py", line 404, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/runner/work/nimbus/nimbus/tests/check_desktop.py", line 377, in main
+    subprocess.run(["osascript", "-e", script], check=False, timeout=60)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 2181, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1281, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 2078, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['osascript', '-e', 'tell application "TextEdit"\nactivate\nmake new document\nend tell']' timed out after 60 seconds

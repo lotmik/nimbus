@@ -1,0 +1,82 @@
+Browser
+FAIL space
+     expected 'jane.doe@example.com '
+     got      ''
+FAIL enter
+     expected 'jane.doe@example.com⏎'
+     got      ''
+FAIL tab
+     expected 'jane.doe@example.com⇥'
+     got      ''
+FAIL punctuation
+     expected 'On my way!.'
+     got      ''
+FAIL line break without sending
+     expected 'Jane Doe\n12 Example Street '
+     got      ''
+FAIL emoji and other scripts
+     expected 'Grüße 😀 → 日本 € '
+     got      ''
+FAIL long text
+     expected 'word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word'
+     got      ''
+FAIL inside a word
+     expected 'xomw omwx '
+     got      ''
+FAIL corrected typo
+     expected 'On my way! '
+     got      ''
+FAIL several in a row
+     expected 'On my way! On my way! On my way! '
+     got      ''
+FAIL text around it
+     expected 'hi (On my way!) ok'
+     got      ''
+FAIL click in between
+     expected 'omw '
+     got      ''
+FAIL caps lock
+     expected 'caps lock works '
+     got      ''
+FAIL German keyboard, AltGr held
+     expected 'jane.doe@example.com ok'
+     got      ''
+FAIL dead key
+     expected 'accent works '
+     got      ''
+Notepad
+FAIL space
+     expected 'jane.doe@example.com '
+     got      '(no editor window)'
+FAIL enter
+     expected 'jane.doe@example.com\n'
+     got      '(no editor window)'
+FAIL tab
+     expected 'jane.doe@example.com\t'
+     got      '(no editor window)'
+FAIL punctuation
+     expected 'On my way!.'
+     got      '(no editor window)'
+FAIL line break without sending
+     expected 'Jane Doe\n12 Example Street '
+     got      '(no editor window)'
+FAIL emoji and other scripts
+     expected 'Grüße 😀 → 日本 € '
+     got      '(no editor window)'
+FAIL long text
+     expected 'word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word'
+     got      '(no editor window)'
+FAIL inside a word
+     expected 'xomw omwx '
+     got      '(no editor window)'
+FAIL corrected typo
+     expected 'On my way! '
+     got      '(no editor window)'
+FAIL several in a row
+     expected 'On my way! On my way! On my way! '
+     got      '(no editor window)'
+FAIL text around it
+     expected 'hi (On my way!) ok'
+     got      '(no editor window)'
+ok   still running, second start
+{"failures": 26}

@@ -1,0 +1,30 @@
+Browser
+ok   space
+ok   enter
+ok   tab
+ok   punctuation
+ok   line break without sending
+ok   emoji and other scripts
+ok   long text
+ok   inside a word
+ok   corrected typo
+ok   several in a row
+ok   text around it
+ok   click in between
+ok   caps lock
+ok   German keyboard, AltGr held
+ok   dead key
+Notepad
+ok   space
+ok   enter
+ok   tab
+ok   punctuation
+ok   line break without sending
+ok   emoji and other scripts
+ok   long text
+ok   inside a word
+ok   corrected typo
+ok   several in a row
+ok   text around it
+ok   still running, second start
+{"failures": 0}

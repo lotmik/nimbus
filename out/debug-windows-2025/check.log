@@ -1,0 +1,34 @@
+Browser
+ok   space
+ok   enter
+ok   tab
+ok   punctuation
+ok   line break without sending
+ok   emoji and other scripts
+FAIL long text
+     expected 'word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word'
+     got      'word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word'
+ok   inside a word
+ok   corrected typo
+ok   several in a row
+ok   text around it
+ok   click in between
+ok   caps lock
+ok   German keyboard, AltGr held
+ok   dead key
+Notepad
+ok   space
+ok   enter
+ok   tab
+ok   punctuation
+ok   line break without sending
+ok   emoji and other scripts
+FAIL long text
+     expected 'word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word'
+     got      'word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word'
+ok   inside a word
+ok   corrected typo
+ok   several in a row
+ok   text around it
+ok   still running, second start
+{"failures": 2}
