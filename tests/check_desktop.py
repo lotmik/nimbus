@@ -170,9 +170,7 @@ class WindowsKeys:
         user32.LoadKeyboardLayoutW.restype = ctypes.c_void_p
         layout = user32.LoadKeyboardLayoutW(name, 1)
         window = user32.GetForegroundWindow()
-        user32.PostMessageW(
-            ctypes.c_void_p(window), 0x50, ctypes.c_void_p(0), ctypes.c_void_p(layout)
-        )
+        user32.PostMessageW(window, 0x50, 0, layout)
         time.sleep(1)
 
     def caps_lock(self) -> None:
