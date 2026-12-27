@@ -1,0 +1,70 @@
+name: nimbus-text
+arch: all
+platform: linux
+version: ${VERSION}
+release: 1
+section: utils
+maintainer: lotmik <73214257+lotmik@users.noreply.github.com>
+description: |
+  iOS-style text replacement for Linux
+  Type a short trigger and press Space, Enter or Tab. Nimbus replaces it with
+  the text you saved for it, in any app.
+homepage: https://github.com/lotmik/nimbus
+license: MIT
+contents:
+  - src: build/root/usr/lib/nimbus
+    dst: /usr/lib/nimbus
+    type: tree
+  - src: build/root/usr/bin/nimbus
+    dst: /usr/bin/nimbus
+  - src: build/root/usr/lib/systemd/user/io.github.lotmik.Nimbus.service
+    dst: /usr/lib/systemd/user/io.github.lotmik.Nimbus.service
+  - src: build/root/usr/lib/udev/rules.d/70-nimbus.rules
+    dst: /usr/lib/udev/rules.d/70-nimbus.rules
+  - src: build/root/usr/lib/modules-load.d/nimbus.conf
+    dst: /usr/lib/modules-load.d/nimbus.conf
+  - src: build/root/usr/share/applications/io.github.lotmik.Nimbus.desktop
+    dst: /usr/share/applications/io.github.lotmik.Nimbus.desktop
+  - src: build/root/usr/share/metainfo/io.github.lotmik.Nimbus.metainfo.xml
+    dst: /usr/share/metainfo/io.github.lotmik.Nimbus.metainfo.xml
+  - src: build/root/usr/share/icons/hicolor/scalable/apps/io.github.lotmik.Nimbus.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/io.github.lotmik.Nimbus.svg
+  - src: build/root/usr/share/licenses/nimbus-text/LICENSE
+    dst: /usr/share/licenses/nimbus-text/LICENSE
+scripts:
+  postinstall: packaging/postinstall.sh
+overrides:
+  deb:
+    depends:
+      - python3 (>= 3.11)
+      - python3-gi
+      - gir1.2-gtk-4.0
+      - gir1.2-adw-1 (>= 1.5)
+      - libxkbcommon0
+      - systemd
+      - udev
+    recommends:
+      - libx11-6
+      - x11-xkb-utils
+  rpm:
+    depends:
+      - python3 >= 3.11
+      - python3-gobject
+      - libadwaita >= 1.5
+      # openSUSE splits the GObject bindings from the libraries.
+      - (typelib-1_0-Adw-1 if libadwaita-1-0)
+      - gtk4
+      - (typelib-1_0-Gtk-4_0 if libgtk-4-1)
+      - systemd
+    recommends:
+      - setxkbmap
+  archlinux:
+    depends:
+      - python>=3.11
+      - python-gobject
+      - gtk4
+      - libadwaita>=1.5
+      - libxkbcommon
+      - systemd
+archlinux:
+  packager: lotmik <73214257+lotmik@users.noreply.github.com>

@@ -1,0 +1,3 @@
+#!/bin/sh
+export PYTHONPATH="@LIBDIR@"
+exec /usr/bin/python3 -m nimbus "$@"

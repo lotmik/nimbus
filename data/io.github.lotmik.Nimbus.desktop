@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Nimbus
+GenericName=Text Replacement
+Comment=Replace short triggers with longer text in any app
+Comment[de]=Kürzel in jeder App durch längeren Text ersetzen
+Exec=nimbus
+Icon=io.github.lotmik.Nimbus
+Terminal=false
+Categories=Utility;GTK;
+Keywords=text;expander;snippet;shortcut;autocorrect;replace;
+StartupNotify=true
