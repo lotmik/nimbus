@@ -92,7 +92,7 @@ Click **+**, enter `omw` as the trigger and `On my way!` as the replacement, and
 
 ## Use
 
-- Space, Enter and Tab complete a trigger. So does punctuation: `brb.` becomes "Be right back."
+- Space, Enter, Tab, a full stop or a comma completes a trigger. `brb.` becomes "Be right back." Other symbols do nothing: `brb!` stays as you typed it.
 - Triggers are case-sensitive, cannot contain spaces, and only match whole words. `omw` does nothing inside `bromwich`.
 - Line breaks are typed as Shift+Enter, so chat apps do not send the message early.
 

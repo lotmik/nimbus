@@ -152,7 +152,9 @@ def main() -> int:
         if trigger.isascii()
         for end in " \n\t"
     ]
-    cases += [("(@@)", f"({by_trigger['@@']})"), ("a@@ ", "a@@ "), ("brb. ", "Be right back. ")]
+    cases += [("(@@ ", f"({by_trigger['@@']} "), ("a@@ ", "a@@ ")]
+    cases += [("brb. ", "Be right back. "), ("brb, ", "Be right back, ")]
+    cases += [(text, text) for text in ("brb! ", "brb? ", "brb: ", "(@@) ")]
     if "--own-rules" in sys.argv:
         rules = RuleStore().load_rules()
         cases = [(r.trigger + end, r.replacement + end) for r in rules for end in " \n\t"]

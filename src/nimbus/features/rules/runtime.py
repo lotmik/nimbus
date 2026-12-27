@@ -5,10 +5,11 @@ from dataclasses import dataclass
 from nimbus.features.rules.models import Rule
 
 
-PUNCTUATION_DELIMITERS = frozenset(".,!?;:)]}\"'")
+# Besides Space, Enter and Tab, only these characters complete a trigger.
+COMPLETING_CHARS = frozenset(".,")
 
 # Characters that may stand directly before a trigger, as in "(brb".
-BOUNDARY_CHARS = PUNCTUATION_DELIMITERS | frozenset("([{<„“”‚‘’«»")
+BOUNDARY_CHARS = frozenset(".,!?;:()[]{}<\"'„“”‚‘’«»")
 
 MAX_TOKEN_LENGTH = 256
 
@@ -36,8 +37,8 @@ class ReplacementRuntime:
         self._token = self._token[:-1]
 
     def push_text(self, text: str) -> ReplacementMatch | None:
-        """Add typed text. Punctuation after a trigger completes it."""
-        if text in PUNCTUATION_DELIMITERS:
+        """Add typed text. A full stop or comma completes a trigger."""
+        if text in COMPLETING_CHARS:
             match = self._find_match()
             if match is not None and not self._continues_trigger(match, text):
                 self.reset()
