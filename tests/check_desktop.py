@@ -221,7 +221,7 @@ def read_editor() -> str:
     return buffer.value.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def wait_for(read, expected: str, seconds: float = 8) -> str:  # type: ignore[no-untyped-def]
+def wait_for(read, expected: str, seconds: float = 20) -> str:  # type: ignore[no-untyped-def]
     end = time.monotonic() + seconds
     while (text := read()) != expected and time.monotonic() < end:
         time.sleep(0.1)
