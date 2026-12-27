@@ -108,8 +108,8 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 class WindowsKeys:
-    CODES = {"\n": 0x0D, "\t": 0x09, " ": 0x20, "<": 0x08, ".": 0xBE, ",": 0xBC}
-    SHIFTED = {"@": ord("2"), "(": ord("9"), ")": ord("0")}
+    CODES = {"\n": 0x0D, "\t": 0x09, " ": 0x20, "<": 0x08, ".": 0xBE, ",": 0xBC, "-": 0xBD}
+    SHIFTED = {"@": ord("2"), "(": ord("9"), ")": ord("0"), "!": ord("1"), "?": 0xBF}
 
     def __init__(self) -> None:
         from nimbus.desktop import windows
@@ -188,9 +188,9 @@ class MacKeys:
         **dict(zip("asdfhgzxcv", range(10))),
         **dict(zip("bqwert", (11, 12, 13, 14, 15, 17))),
         **dict(zip("oilkjnmy", (31, 34, 37, 40, 38, 45, 46, 16))),
-        **{".": 47, "\n": 36, "\t": 48, " ": 49, "<": 51, ",": 43, "u": 32, "p": 35},
+        **{".": 47, "\n": 36, "\t": 48, " ": 49, "<": 51, ",": 43, "-": 27, "u": 32, "p": 35},
     }
-    SHIFTED = {"@": 19, "(": 25, ")": 29}
+    SHIFTED = {"@": 19, "(": 25, ")": 29, "!": 18, "?": 44}
     SHIFT, OPTION, COMMAND, CAPS = 1 << 17, 1 << 19, 1 << 20, 1 << 16
 
     def __init__(self) -> None:
@@ -338,6 +338,8 @@ def main() -> int:
             print(f"     after {same} of {len(expected)} characters")
             print(f"     expected {expected[same:][:80]!r}")
             print(f"     got      {text[same:][:80]!r}")
+            if "GITHUB_ACTIONS" in os.environ:  # Readable without the log.
+                print(f"::error::{name}: expected {expected!r:.200}, got {text!r:.200}")
             screenshot(f"fail-{failures}")
 
     def read_page() -> str:
