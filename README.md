@@ -1,16 +1,23 @@
-# Nimbus: text expander for Linux
+<div align="center">
 
-Nimbus brings the text replacement from iOS to Linux. Type a short trigger, press Space, and the full text appears. It works across apps on Wayland and X11, because Nimbus types the text like a keyboard.
+<img src="docs/logo.png" width="128" alt="Nimbus logo: a white cloud with the letter n on a blue key">
 
-If you know TextExpander or espanso: Nimbus only replaces text, and you manage your snippets in a small GNOME-style window instead of config files.
+# Nimbus
 
-| You type | You get |
-| --- | --- |
-| `@@` + Space | jane.doe@example.com |
-| `omw` + Enter | On my way! |
-| `addr` + Tab | your address, on several lines |
+**Text expander for Linux. Like text replacement on iOS.**
 
-![The Nimbus window with a list of rules, and the dialog for editing a rule](docs/screenshot.png)
+Type `@@`, press Space, and your email address appears. In any app.
+
+[![Latest release](https://img.shields.io/github/v/release/lotmik/nimbus?label=release&color=3584e4)](https://github.com/lotmik/nimbus/releases/latest)
+[![Build](https://github.com/lotmik/nimbus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lotmik/nimbus/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3584e4)](LICENSE)
+![Wayland and X11](https://img.shields.io/badge/Wayland%20%2B%20X11-supported-3584e4)
+
+[**Install**](#install) · [Use](#use) · [Desktops](#desktops) · [Privacy](#privacy-and-security)
+
+<img src="docs/screenshot.png" width="760" alt="The Nimbus window with a list of rules, and the dialog for editing a rule">
+
+</div>
 
 ## What it is good for
 
@@ -21,47 +28,69 @@ If you know TextExpander or espanso: Nimbus only replaces text, and you manage y
 - **Characters missing from your keyboard:** `->` becomes →, `--` becomes –.
 - **Autocorrect for your own typos:** `teh` becomes "the".
 
+If you know TextExpander or espanso: Nimbus only replaces text, and you manage your snippets in a small window instead of config files.
+
 ## Install
 
-Download the package for your distribution from the [latest release](https://github.com/lotmik/nimbus/releases/latest), then run the command in the download folder.
+### 1. Install the package
 
-**Ubuntu 24.04+, Debian 13+, Linux Mint 22+, Pop!_OS 24.04+**
+**Ubuntu, Linux Mint, Debian, Fedora:** download the file, double-click it, and click **Install**. No terminal needed.
+
+| Your system | Download |
+| --- | --- |
+| Ubuntu 24.04+, Linux Mint 22+, Debian 13+ | [**nimbus-text.deb**](https://github.com/lotmik/nimbus/releases/latest/download/nimbus-text.deb) |
+| Fedora | [**nimbus-text.rpm**](https://github.com/lotmik/nimbus/releases/latest/download/nimbus-text.rpm) |
+
+Your system may warn you that the package comes from outside its own software store. That is expected.
+
+<details>
+<summary><b>Arch, Manjaro, openSUSE, or double-clicking does not work</b></summary>
+
+<br>
+
+Open a terminal and paste the command for your system. It downloads and installs Nimbus.
+
+**Ubuntu, Linux Mint, Debian**
 
 ```bash
-sudo apt install ./nimbus-text.deb
+wget -O /tmp/nimbus-text.deb https://github.com/lotmik/nimbus/releases/latest/download/nimbus-text.deb && sudo apt install /tmp/nimbus-text.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./nimbus-text.rpm
+sudo dnf install https://github.com/lotmik/nimbus/releases/latest/download/nimbus-text.rpm
 ```
 
 **openSUSE Tumbleweed**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./nimbus-text.rpm
+sudo zypper install --allow-unsigned-rpm https://github.com/lotmik/nimbus/releases/latest/download/nimbus-text.rpm
 ```
 
 **Arch, Manjaro, EndeavourOS**
 
 ```bash
-sudo pacman -U nimbus-text.pkg.tar.zst
+curl -Lo /tmp/nimbus-text.pkg.tar.zst https://github.com/lotmik/nimbus/releases/latest/download/nimbus-text.pkg.tar.zst && sudo pacman -U /tmp/nimbus-text.pkg.tar.zst
 ```
 
-**Other distributions** need systemd, Python 3.11, PyGObject, GTK 4, libadwaita 1.5 and libxkbcommon:
+**Any other distribution** with systemd, Python 3.11, PyGObject, GTK 4, libadwaita 1.5 and libxkbcommon
 
 ```bash
-git clone https://github.com/lotmik/nimbus
-cd nimbus
-sudo make install activate
+git clone https://github.com/lotmik/nimbus && cd nimbus && sudo make install activate
 ```
 
-Then open **Nimbus** from your app menu. This also starts the background service, now and at every login. If the window asks for a restart, the keyboard permissions are not active yet.
+</details>
+
+### 2. Open Nimbus once
+
+Open **Nimbus** from your app menu. From now on it runs in the background and starts at every login. If the window asks for a restart, restart your computer once.
+
+### 3. Try it
+
+Click **+**, enter `omw` as the trigger and `On my way!` as the replacement, and click **Add**. Then type `omw` and a space anywhere.
 
 ## Use
-
-Click **+**, enter a trigger and its replacement, and save. The rule works immediately.
 
 - Space, Enter and Tab complete a trigger. So does punctuation: `brb.` becomes "Be right back."
 - Triggers are case-sensitive, cannot contain spaces, and only match whole words. `omw` does nothing inside `bromwich`.
@@ -104,11 +133,13 @@ The package installs a [udev rule](data/70-nimbus.rules) that lets the logged-in
 
 ## Remove
 
-Turn off the service, then remove the `nimbus-text` package with your package manager, or run `sudo make uninstall`.
+First stop the background service:
 
 ```bash
 systemctl --user disable --now io.github.lotmik.Nimbus.service
 ```
+
+Then remove the package `nimbus-text`, for example with `sudo apt remove nimbus-text` or `sudo dnf remove nimbus-text`. If you installed from source, run `sudo make uninstall`. Your rules stay in `~/.config/nimbus`.
 
 ## Development
 

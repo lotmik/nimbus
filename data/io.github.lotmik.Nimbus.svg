@@ -7,6 +7,6 @@
   </defs>
   <rect x="12" y="16" width="104" height="104" rx="22" fill="#1a5fb4"/>
   <rect x="12" y="10" width="104" height="102" rx="22" fill="url(#face)"/>
-  <path d="M42 82a17 17 0 0 1-1-34 24 24 0 0 1 46-3 18.500 18.500 0 0 1 0 37z" fill="#fff"/>
-  <rect x="61" y="53" width="6" height="22" rx="3" fill="#1a5fb4"/>
+  <path d="M41 87a19 19 0 0 1-1-38 27 27 0 0 1 51-3.500 20.750 20.750 0 0 1-1 41.500z" fill="#fff"/>
+  <path d="M54 78.500V53.500M54 64.500c0-7 4.500-11 11.500-11S77 57.500 77 64.500V78.500" fill="none" stroke="#1a5fb4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
