@@ -347,15 +347,21 @@ class KeyboardHook:
 
 def _post(window: int, match: ReplacementMatch, completing: str) -> bool:
     """Replace the trigger with messages, then type the completing character."""
-    scan = user32.MapVirtualKeyW(VK_BACK, 0)
-    for _ in match.trigger:  # This editor ignores Backspace as a character.
-        if not user32.PostMessageW(window, WM_KEYDOWN, VK_BACK, 1 | scan << 16):
-            return False  # Refused: the window of an administrator.
     text = normalize_newlines(match.replacement).replace("\n", "\r") + completing
-    for unit in utf16_units(text):
-        if not user32.PostMessageW(window, WM_CHAR, unit, 1):
-            return False
+    # This editor ignores Backspace and Enter as characters: they go as keys.
+    messages = [_key_message(VK_BACK)] * len(match.trigger)
+    messages += [
+        _key_message(VK_RETURN) if unit == ord("\r") else (WM_CHAR, unit, 1)
+        for unit in utf16_units(text)
+    ]
+    for message in messages:
+        if not user32.PostMessageW(window, *message):
+            return False  # Refused: the window of an administrator.
     return True
+
+
+def _key_message(key: int) -> tuple[int, int, int]:
+    return WM_KEYDOWN, key, 1 | user32.MapVirtualKeyW(key, 0) << 16
 
 
 def _class_name(window: int) -> str:

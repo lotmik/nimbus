@@ -165,6 +165,11 @@ class WindowsKeys:
             self.click()
             time.sleep(1)
 
+    def covered(self) -> bool:
+        title, kind = self.target
+        window = self.api.user32.FindWindowW(kind, title)
+        return self.api.user32.GetForegroundWindow() != window
+
     def layout(self, name: str) -> None:
         user32 = self.api.user32
         user32.LoadKeyboardLayoutW.restype = ctypes.c_void_p
@@ -277,11 +282,15 @@ def main() -> int:
 
     def check(name: str, action, expected: str, read) -> None:  # type: ignore[no-untyped-def]
         nonlocal failures
-        keys.front(*keys.target)
-        keys.clear()
-        wait_for(read, "", 3)
-        action()
-        text = wait_for(read, expected)
+        for _ in range(3):
+            keys.front(*keys.target)
+            keys.clear()
+            wait_for(read, "", 3)
+            action()
+            text = wait_for(read, expected)
+            if text == expected or not keys.covered():
+                break
+            print("     again: another window took the keys")
         passed = text == expected
         print("ok  " if passed else "FAIL", name, flush=True)
         if not passed:

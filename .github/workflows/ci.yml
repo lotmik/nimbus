@@ -109,6 +109,7 @@ jobs:
           Start-Process .\Nimbus-Setup.exe -Wait -ArgumentList '/VERYSILENT'
           Get-Item "$env:LOCALAPPDATA\Programs\Nimbus\Nimbus.exe"
       - name: Close the windows a new runner opens
+        if: matrix.os == 'windows-11-arm'  # On the others this stops the runner.
         shell: pwsh
         run: |
           Stop-Process -Name WWAHost, CloudExperienceHost, UserOOBEBroker, wsl, WindowsTerminal -Force -ErrorAction SilentlyContinue
