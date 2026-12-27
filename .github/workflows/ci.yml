@@ -21,6 +21,8 @@ jobs:
         run: |
           curl -sSfLO "https://github.com/goreleaser/nfpm/releases/download/v$NFPM_VERSION/nfpm_${NFPM_VERSION}_amd64.deb"
           sudo dpkg -i nfpm_*.deb
+      - name: Check that this version has release notes
+        run: sh packaging/release-notes.sh "$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/nimbus/__init__.py)"
       - run: make packages
       - uses: actions/upload-artifact@v4
         with:
@@ -82,4 +84,5 @@ jobs:
         run: |
           test "$GITHUB_REF_NAME" = "v$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/nimbus/__init__.py)"
           (cd dist && sha256sum nimbus-text.* > SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" dist/* --title "Nimbus ${GITHUB_REF_NAME#v}" --generate-notes
+          sh packaging/release-notes.sh "${GITHUB_REF_NAME#v}" dist/* > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Nimbus ${GITHUB_REF_NAME#v}" --notes-file notes.md
